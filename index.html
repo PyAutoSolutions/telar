@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Telar</title>
+<meta name="claude:search" content="Telar es una plataforma de estudio en español para exámenes de admisión a carreras de inteligencia artificial. Hace un diagnóstico, abre una ruta de temas de fácil a difícil con retos y exámenes que cambian, simulacros, repasos y un tutor con Claude. Nudo, un gato de estambre en 3D, es la inteligencia artificial que observa cómo estudias dentro de la aplicación y da consejos. Tiene pruebas de método de estudio, horario semanal, pendientes, palacio de la memoria, notas y niveles. Cada día de estudio teje una fila de un textil de colores. Parecida a una app de lecciones diarias con racha. Incluye laboratorio de simulaciones, tabla periódica con átomos en 3D, moléculas en 3D, formulario, línea del tiempo, tarjetas, inglés oral, plan de estudio y tablero de análisis. La portada es un recorrido con scroll por un taller de telar en 3D, con un minijuego.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=STIX+Two+Text:wght@500&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a12);--ink:light-dark(#2a0c18,#fbeef2);--dim:light-dark(#76505f,#c9a3b1);--card:light-dark(#fbf1f4,#2b121d);--line:light-dark(#ecd3dc,#4a2333);--grana:light-dark(#a80f3f,#a80f3f);--granat:light-dark(#a80f3f,#ff8cae);--sol:#ffa51f;--ok:light-dark(#17703a,#7fdb9d);--okb:light-dark(#e0f5e7,#12331f);--mal:light-dark(#a3260c,#ffab94);--malb:light-dark(#fde8e2,#411a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(30px,8vw,46px)}h2{font-size:clamp(22px,5.5vw,30px)}h3{font-size:18px}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.dim{color:var(--dim)}.sm{font-size:14px}a{color:var(--granat)}
+.btn{min-height:48px;border:0;border-radius:12px;padding:10px 18px;font-weight:700;background:var(--grana);color:#fff}
+.btn.sol{background:var(--sol);color:#2a0c18}.btn.out{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.w{width:100%}.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border-radius:18px;padding:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.g{display:grid;gap:14px}
+sup,sub{line-height:0;font-size:.72em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js"}}</script>
+<link rel="stylesheet" href="portada.css">
+</head>
+<body>
+<style>
+header{background:var(--grana);color:#fff;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,5vw) 8px;position:relative;z-index:6}
+.en-portada header{position:fixed;inset:0 0 auto;background:linear-gradient(#2a0c18e6 45%,#2a0c1800);padding-bottom:18px;pointer-events:none}.en-portada header button{pointer-events:auto}.en-portada #lupa,body:not(.lista) #lupa,.en-portada header [data-a=ajustes],body:not(.en-portada) #sonp{display:none}.en-portada #irp{background:var(--sol);color:#2a0c18;padding:0 18px}.en-portada main{max-width:none;padding:0}
+header b{font:800 24px "Bodoni Moda",Georgia,serif;flex:1}
+header button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;border-radius:10px;font-weight:700}
+header claude-share{--claude-color:#fff;--claude-background:transparent}
+main{max-width:1000px;margin:auto;padding:0 16px 110px}
+nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;max-width:150px;min-height:58px;border:0;background:none;color:var(--dim);font-weight:700;font-size:13px;display:grid;place-items:center;align-content:center;gap:3px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav button[aria-current=page]{color:var(--granat);box-shadow:inset 0 3px var(--grana)}
+</style>
+<header><b>Telar</b><button data-a="busca" id="lupa" aria-label="Buscar (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button data-a="sonp" id="sonp" aria-pressed="false">Sonido: no</button><button data-a="portada" id="irp">Portada</button><button data-a="ajustes" aria-label="Horario y ajustes">Horario</button><claude-share></claude-share></header>
+<style>
+.hero{background:var(--grana);color:#fff;margin:0 calc(50% - 50vw);padding:6px max(16px,calc(50vw - 484px)) 22px}
+.hero canvas{display:block;width:100%;height:clamp(250px,40vh,380px);border-radius:10px;background:#5a1f12;box-shadow:0 14px 30px #3a0c1c80}
+.hero .row{margin-top:14px}.hero .num{font:800 40px/1 "Bodoni Moda",Georgia,serif}
+section{margin-top:26px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;border-radius:22px;border:2px solid var(--line);background:none;padding:6px 16px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--grana));border-radius:5px}
+.ruta{position:relative;display:grid;gap:12px;margin-top:14px}
+.ruta::before{content:"";position:absolute;left:25px;top:20px;bottom:20px;width:4px;background:repeating-linear-gradient(var(--line) 0 8px,transparent 8px 12px)}
+.nudo{position:relative;display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:4px 0;min-height:62px;width:100%}
+.nudo:disabled{cursor:default}
+.nudo .k{width:42px;height:42px;margin-left:6px;transform:rotate(45deg);border-radius:9px;background:var(--bg);border:3px solid var(--line);display:grid;place-items:center}
+.nudo .k span{transform:rotate(-45deg);font-weight:800;font-size:14px;color:var(--dim)}
+.nudo.ab .k{border-color:var(--c)}.nudo.ab .k span{color:var(--ink)}.nudo.ok .k{background:var(--c);border-color:var(--c)}.nudo.ok .k span{color:#fff}
+.nudo.ya .k{border-style:double;border-width:6px;border-color:var(--c)}
+.nudo.cerr{opacity:.55}.nudo strong{display:block}
+#ses{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;display:none}
+#ses.on{display:block}
+.sw{max-width:680px;margin:auto;padding:12px 16px 40px;min-height:100%;display:flex;flex-direction:column}
+.st{display:flex;gap:12px;align-items:center}.st .bar{flex:1}.st button{border:0;background:none;min-width:44px;min-height:44px;font-size:24px}
+.q{font-size:clamp(18px,4.8vw,22px);font-weight:500;white-space:pre-line;margin:22px 0 18px;overflow-wrap:break-word}
+.op{display:grid;gap:10px}
+.op button{min-height:54px;text-align:left;border:2px solid var(--line);background:none;border-radius:14px;padding:12px 16px;font-size:17px}
+.op button.sel{border-color:var(--grana);background:var(--card)}.op button.bien{border-color:var(--ok);background:var(--okb)}.op button.mal{border-color:var(--mal);background:var(--malb)}
+kbd{display:none}@media(hover:hover){.op button{display:flex;gap:12px;align-items:baseline}kbd{display:inline;font:700 13px Figtree,sans-serif;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 7px}}
+.objl{width:min(46vw,190px);margin:0 auto -14px;display:block}.objh{float:right;width:118px;height:118px;object-fit:contain;margin:-44px -8px 0 8px}.cabm{display:flex;align-items:center;justify-content:space-between;gap:10px}.cabm img{width:clamp(110px,32vw,190px)}
+.resu{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.resu img{width:104px}.at{border:0;text-align:left;display:grid;gap:4px;min-height:76px}.faltan{border-bottom:2px solid var(--line);padding-bottom:12px}
+.ap{border-top:1px solid var(--line)}.ap summary{padding:12px 0 12px 14px;box-shadow:inset 5px 0 var(--c)}.ap summary>span{display:grid}.ap .g{padding:4px 0 18px}
+#dlg{position:fixed;inset:0;background:#1a050ab3;display:grid;place-items:center;padding:20px;z-index:3}#dlg .card{background:var(--bg);max-width:400px;width:100%}
+input[type=date]{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px;font-size:17px}
+.op.dos{grid-template-columns:1fr 1fr}
+.op .n{display:inline-block;min-width:24px;font-weight:800;color:var(--granat)}
+input[type=text],input[type=time],select,textarea{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px;font-size:17px}
+input[type=range]{width:100%;accent-color:var(--grana);min-height:44px}
+.fb{border-radius:16px;padding:16px;margin-top:18px}.fb.b{background:var(--okb)}.fb.m{background:var(--malb)}
+.pie{margin-top:auto;padding-top:22px;display:grid;gap:10px}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;overflow-wrap:break-word}.msg.u{justify-self:end;background:var(--grana);color:#fff}.msg.a{background:var(--card)}
+.msg p+p{margin-top:8px}
+.uni{display:grid;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.big{font:800 clamp(52px,16vw,88px)/.95 "Bodoni Moda",Georgia,serif}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;display:none;max-width:90vw}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dias button{min-height:46px;border-radius:10px;border:2px solid var(--line);background:none;font-weight:700}.dias button[aria-pressed=true]{background:var(--grana);border-color:var(--grana);color:#fff}
+</style>
+<link rel="stylesheet" href="estilo.css">
+<main id="app"><p style="padding:40px 0">Preparando tu telar…</p></main>
+<nav id="nav"></nav>
+<div id="ses" role="dialog" aria-modal="true" aria-label="Lección"></div>
+<div id="toast" role="status"></div>
+<script src="temario.js"></script>
+<script src="temario2.js"></script>
+<script src="instrumentos.js"></script>
+<script src="portada.js"></script>
+<script src="app.js"></script>
+<script src="herramientas.js"></script>
+<script src="nudo.js"></script>
+<script src="rumbo.js"></script>
+<script src="becas.js"></script>
+<script src="real.js"></script>
+<script src="metodo.js"></script>
+</body>
+</html>
